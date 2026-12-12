@@ -1,0 +1,131 @@
+@page
+@{
+    ViewData["Title"] = "DeepSeek Harness";
+    ViewData["Favicon"] = true;
+}
+
+<div id="app" class="app">
+    <header id="toprow">
+        <button id="btn-sidebar" class="topbtn" aria-label="Sidebar"
+                title="Show or hide the sidebar">
+            <span class="sf" style="--sf:url(/icons/sidebar.left.svg);width:18px;height:18px"></span>
+        </button>
+        <div class="breadcrumbs">
+            <button id="crumb-workspace" class="crumb crumb-ws" aria-label="Choose workspace">
+                <span class="sf" style="--sf:url(/icons/folder.svg);width:13px;height:13px"></span>
+                <svg class="crumb-chev" viewBox="0 0 16 16" width="9" height="9" fill="none"
+                     stroke="currentColor" stroke-width="1.3" style="display:none">
+                    <path d="M1.8 4.3a1.2 1.2 0 0 1 1.2-1.2h3l1.3 1.6h5.7a1.2 1.2 0 0 1 1.2 1.2v5.8a1.2 1.2 0 0 1-1.2 1.2H3a1.2 1.2 0 0 1-1.2-1.2z"/>
+                </svg>
+                <span id="crumb-workspace-text"></span>
+            </button>
+            <span class="crumb-sep">/</span>
+            <span id="crumb-title" class="crumb crumb-title">New session</span>
+        </div>
+        <div class="toprow-spacer"></div>
+        <div id="status-pill" class="status-pill hidden"><span class="status-dot"></span><span id="status-text"></span></div>
+        <div id="inspector-tabs" class="inspector-tabs"></div>
+    </header>
+
+    <div id="main">
+        <aside id="sidebar">
+            <div class="side-brand" title="DeepSeek Harness (Preview)">
+                <span class="brand-fish"></span>
+                <span class="brand-lockup">
+                    <span class="brand-name">DeepSeek</span>
+                    <span class="brand-sub">Harness</span>
+                </span>
+            </div>
+            <nav class="side-nav">
+                <button id="btn-new-session" class="nav-row" title="New session">
+                    <span class="nav-icon" data-icon="compose"></span>
+                    <span class="nav-label">New session</span>
+                </button>
+                <button id="btn-plugins" class="nav-row" title="Plugins">
+                    <span class="nav-icon" data-icon="puzzle"></span>
+                    <span class="nav-label">Plugins</span>
+                </button>
+                <button id="btn-automations" class="nav-row" title="Automations">
+                    <span class="nav-icon" data-icon="clock"></span>
+                    <span class="nav-label">Automations</span>
+                </button>
+            </nav>
+
+            <div class="side-section">Sessions</div>
+            <div class="side-search">
+                <span class="search-icon" data-icon="search"></span>
+                <input id="session-search" type="search" placeholder="Search"
+                       aria-label="Search sessions" autocomplete="off" spellcheck="false"/>
+            </div>
+            <div id="session-list" class="session-list"></div>
+
+            <div class="side-rule"></div>
+            <footer class="side-foot">
+                <button id="btn-account" class="foot-row" title="API connection">
+                    <span class="foot-icon" data-icon="key"></span>
+                    <span id="account-label">Connect</span>
+                </button>
+                <button id="btn-settings" class="foot-row" title="Settings">
+                    <span class="foot-icon" data-icon="gearshape"></span>
+                    <span>Settings</span>
+                </button>
+            </footer>
+        </aside>
+        <div id="divider-side" class="divider"></div>
+
+        <section id="chat">
+            <div id="composer-parking" class="composer-parking"></div>
+            <div id="composer-card" class="composer-card">
+                <div id="composer-wrap" class="composer-wrap"></div>
+            </div>
+            <div id="transcript-scroll" class="transcript-scroll">
+                <div id="transcript" class="transcript"></div>
+                <div id="hero" class="hero hidden"></div>
+            </div>
+            <div id="approval-strip" class="approval-strip hidden"></div>
+            <div id="dock-slot" class="dock-slot"></div>
+        </section>
+        <div id="divider-ins" class="divider"></div>
+
+        <aside id="inspector" class="collapsed"></aside>
+    </div>
+</div>
+
+<div id="settings-modal" class="modal hidden">
+    <div class="settings-window" role="dialog" aria-label="Settings">
+        <aside class="settings-nav">
+            <div class="settings-nav-title">Settings</div>
+            <button class="settings-nav-item" data-section="general">General</button>
+            <button class="settings-nav-item" data-section="models">Models &amp; API</button>
+            <button class="settings-nav-item" data-section="agent">Agent loop</button>
+            <button class="settings-nav-item" data-section="computer">Computer use</button>
+            <button class="settings-nav-item" data-section="plugins">Plugins</button>
+            <button class="settings-nav-item" data-section="automations">Automations</button>
+            <button class="settings-nav-item" data-section="log">Session log</button>
+        </aside>
+        <div class="settings-content" id="settings-content"></div>
+        <button id="settings-close" class="settings-close" aria-label="Close">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor"
+                 stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+    </div>
+</div>
+
+<div id="panel-modal" class="modal hidden">
+    <div class="panel-window" role="dialog">
+        <div class="panel-body" id="panel-body"></div>
+    </div>
+</div>
+
+<div id="confirm-modal" class="modal hidden">
+    <div class="confirm-card" role="alertdialog">
+        <div id="confirm-title" class="confirm-title"></div>
+        <div id="confirm-body" class="confirm-body"></div>
+        <div class="confirm-actions">
+            <button id="confirm-cancel" class="btn btn-quiet">Cancel</button>
+            <button id="confirm-ok" class="btn btn-primary">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>

@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Dsh.Core/Dsh.Core.csproj" />
+    <Project Path="src/Dsh.Web/Dsh.Web.csproj" />
+  </Folder>
+</Solution>

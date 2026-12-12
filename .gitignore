@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+build/
+*.dll
+*.pdb
+*.exe
+
+# User/IDE state
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# macOS
+.DS_Store
+
+# Local environment
+.env
+*.local

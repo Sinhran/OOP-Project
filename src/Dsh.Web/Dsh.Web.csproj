@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <AssemblyName>Dsh.Web</AssemblyName>
+    <RootNamespace>Dsh.Web</RootNamespace>
+    <PublishDir Condition="'$(PublishDir)' == ''">bin/publish/$(RuntimeIdentifier)/</PublishDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dsh.Core\Dsh.Core.csproj" />
+  </ItemGroup>
+  <Target Name="TrimForeignWhisperRuntimes" AfterTargets="Build;Publish">
+    <PropertyGroup>
+      <_TrimRoot Condition="Exists('$(PublishDir)runtimes')">$(PublishDir)runtimes</_TrimRoot>
+      <_TrimRoot Condition="'$(_TrimRoot)' == '' and Exists('$(OutDir)runtimes')">$(OutDir)runtimes</_TrimRoot>
+      <_KeepRid>$(RuntimeIdentifier)</_KeepRid>
+      <_KeepRid Condition="$(RuntimeIdentifier.StartsWith('osx-'))">macos-$([System.String]::Copy('$(RuntimeIdentifier)').Substring(4))</_KeepRid>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(RuntimeIdentifier)' != '' and '$(_TrimRoot)' != ''">
+      <_ForeignRuntimeDir Include="$([System.IO.Directory]::GetDirectories('$(_TrimRoot)'))" />
+      <_ForeignRuntimeDir Remove="$(_TrimRoot)/$(_KeepRid)" />
+    </ItemGroup>
+    <RemoveDir Directories="@(_ForeignRuntimeDir)" />
+  </Target>
+
+</Project>
